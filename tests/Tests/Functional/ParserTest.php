@@ -49,7 +49,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\ParserTest\ComplexTypehintTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class ParserTest extends \PHPUnit_Framework_TestCase
+class ParserTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -82,10 +82,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testAnnotationParsingTypeCollectionParameterFail()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         // Get the object to test
         $annotationTestClass = new AnnotationTestClass();
         $annotationTestClass->typeCollection(array(new \Exception(), new \stdClass(), new \Exception()));
@@ -108,10 +108,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testAnnotationParsingTypeCollectionReturnFail()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         // Get the object to test
         $annotationTestClass = new AnnotationTestClass();
         $annotationTestClass->typeCollectionReturnFail();
@@ -134,10 +134,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testAnnotationParsingTypeCollectionAlternativeParameterFail()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         // Get the object to test
         $annotationTestClass = new AnnotationTestClass();
         $annotationTestClass->typeCollectionAlternative(array(new \Exception(), new \Exception(), new \stdClass()));
@@ -160,10 +160,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testAnnotationParsingTypeCollectionAlternativeReturnFail()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         // Get the object to test
         $annotationTestClass = new AnnotationTestClass();
         $annotationTestClass->typeCollectionAlternativeReturnFail();
@@ -186,10 +186,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testAnnotationParsingSimpleTypeCollectionParameterFail()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         // Get the object to test
         $annotationTestClass = new AnnotationTestClass();
         $annotationTestClass->simpleTypeCollection(array('asd', new \stdClass(), 'awd'));
@@ -212,10 +212,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testAnnotationParsingSimpleTypeCollectionReturnFail()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         // Get the object to test
         $annotationTestClass = new AnnotationTestClass();
         $annotationTestClass->simpleTypeCollectionReturnFail();
@@ -363,10 +363,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testMultiClassTokensInStructure()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         $testClass = new MultiClassTokenTestClass();
         $this->assertInstanceOf('\AppserverIo\Doppelgaenger\Tests\Data\ParserTest\MultiClassTokenTestClass', $testClass);
         $testClass->iContainAClassKeyoword();
@@ -455,10 +455,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testAssignmentOfCorrectFunctionDocBlock()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         $testClass = new DocBlockPositioningTestClass();
         $testClass->iWillFailPostcondition();
     }
@@ -490,10 +490,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testUseStatementTypehint()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         $testClass = new ComplexTypehintTestClass();
         $testClass->iHaveAShortReturnComment();
     }
@@ -504,10 +504,10 @@ class ParserTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testIdenticalNamespaceTypehint()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         $testClass = new ComplexTypehintTestClass();
         $testClass->iHaveALocalClassReturnComment();
     }

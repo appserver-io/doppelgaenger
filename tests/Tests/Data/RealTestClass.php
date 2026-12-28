@@ -172,7 +172,7 @@ class RealTestClass extends AbstractServlet
 
         // create a new entity and persist it
         $entity = new Sample();
-        $entity->setSampleId((integer)$sampleId);
+        $entity->setSampleId((int)$sampleId);
         $entity->setName($name);
         $this->getProxy(self::PROXY_CLASS)->persist($entity);
 

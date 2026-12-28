@@ -42,7 +42,8 @@ trait ProxyExceptionTrait
      */
     public function setLine($line)
     {
-        $this->line = $line;
+        // the property is typed since PHP 8.1, and generated code passes "unknown" if there is no line
+        $this->line = (int) $line;
     }
 
     /**

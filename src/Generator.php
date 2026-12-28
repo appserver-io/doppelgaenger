@@ -248,7 +248,7 @@ class Generator
             $content
         );
 
-        return (boolean)file_put_contents($targetFileName, $content);
+        return (bool)file_put_contents($targetFileName, $content);
     }
 
     /**

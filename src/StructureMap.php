@@ -263,7 +263,7 @@ class StructureMap implements MapInterface
      *
      * TODO implement this in the implementing classes
      */
-    public function update(Structure $structure = null)
+    public function update(?Structure $structure = null)
     {
 
     }
@@ -469,7 +469,7 @@ class StructureMap implements MapInterface
         foreach ($recursiveIteratore as $fileInfo) {
             if ($fileInfo->isDir()) {
                 // we check directories only
-                $tmp += $fileInfo->getCTime();
+                $tmp .= $fileInfo->getCTime();
             }
         }
 
@@ -701,7 +701,7 @@ class StructureMap implements MapInterface
         $stuctureName = '';
 
         // get the tokens and their count
-        $tokens = @token_get_all($code);
+        $tokens = @\AppserverIo\Doppelgaenger\Utils\Tokenizer::getAll($code);
         $count = count($tokens);
 
         // iterate over the current set of tokens and filter out what we found

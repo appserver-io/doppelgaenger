@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\RealTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class RealTest extends \PHPUnit_Framework_TestCase
+class RealTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

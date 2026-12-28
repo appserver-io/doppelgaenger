@@ -47,6 +47,10 @@ class AssertionFactory
      */
     protected $scalarTypeMappings = array(
         'boolean' => 'bool',
+        'integer' => 'int',
+        'long' => 'int',
+        'double' => 'float',
+        'real' => 'float',
         'void' => 'null'
     );
 

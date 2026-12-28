@@ -37,13 +37,13 @@ use AppserverIo\Doppelgaenger\Tests\Data\Advised\PointcutWildcardTestClass2;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class AspectTest extends \PHPUnit_Framework_TestCase
+class AspectTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Default constructor
      */
-    public function __construct()
+    protected function setUp(): void
     {
         // pipe the aspect through the generator to make it known
         $aspect = new MainAspectTestClass();

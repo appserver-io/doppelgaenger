@@ -42,7 +42,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function emergency($message, array $context = array())
+    public function emergency(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -59,7 +59,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function alert($message, array $context = array())
+    public function alert(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -75,7 +75,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function critical($message, array $context = array())
+    public function critical(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -90,7 +90,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function error($message, array $context = array())
+    public function error(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -107,7 +107,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function warning($message, array $context = array())
+    public function warning(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -121,7 +121,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function notice($message, array $context = array())
+    public function notice(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -137,7 +137,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function info($message, array $context = array())
+    public function info(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -151,7 +151,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function debug($message, array $context = array())
+    public function debug(string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }
@@ -166,7 +166,7 @@ class TestExceptionLogger implements LoggerInterface
      *
      * @throws \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
-    public function log($level, $message, array $context = array())
+    public function log($level, string|\Stringable $message, array $context = array()): void
     {
         throw new TestLoggerUsedException($message);
     }

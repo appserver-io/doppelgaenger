@@ -32,7 +32,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\MethodTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class MethodTest extends \PHPUnit_Framework_TestCase
+class MethodTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var \AppserverIo\Doppelgaenger\Tests\Data\MagicMethodTestClass $magicMethodTestClass Data class which we will run our tests on

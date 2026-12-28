@@ -55,7 +55,7 @@ class IntroductionFilter extends AbstractFilter
      *
      * @link http://www.php.net/manual/en/php-user-filter.filter.php
      */
-    public function filter($in, $out, & $consumed, $closing)
+    public function filter($in, $out, &$consumed, bool $closing): int
     {
         // get all the introductions of a structure definition
         $introductions = $this->params;
@@ -67,7 +67,7 @@ class IntroductionFilter extends AbstractFilter
             // Has to be done only once at the beginning of the definition
             if (empty($interfaceHook) && $introductions->count() > 0) {
                 // Get the tokens
-                $tokens = token_get_all($bucket->data);
+                $tokens = \AppserverIo\Doppelgaenger\Utils\Tokenizer::getAll($bucket->data);
 
                 // Go through the tokens and check what we found
                 $tokensCount = count($tokens);

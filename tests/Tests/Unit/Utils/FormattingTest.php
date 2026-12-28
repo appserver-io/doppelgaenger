@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Utils\Formatting;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class FormattingTest extends \PHPUnit_Framework_TestCase
+class FormattingTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

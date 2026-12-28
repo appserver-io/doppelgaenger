@@ -31,15 +31,44 @@ use AppserverIo\Doppelgaenger\Interfaces\TypedListInterface;
  * @license   http://opensource.org/licenses/osl-3.0.php Open Software License (OSL 3.0)
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
- *
- * @property array   $container       The actual container holding the entries
- * @property integer $currentPosition Keeps track of the currently iterated position
- * @property string  $defaultOffset   Default member of an entity which will be used as offset e.g. "name"
- * @property string  $itemType        Type of the contained elements
- * @property array   $keyTracker      Internally used array which provides a mapping for associative offset keys to integer ones, which allows for a more easy iteration process
  */
 abstract class AbstractTypedList implements TypedListInterface, \Iterator
 {
+
+    /**
+     * The actual container holding the entries
+     *
+     * @var array $container
+     */
+    protected $container;
+
+    /**
+     * Keeps track of the currently iterated position
+     *
+     * @var integer $currentPosition
+     */
+    protected $currentPosition;
+
+    /**
+     * Default member of an entity which will be used as offset e.g. "name"
+     *
+     * @var string $defaultOffset
+     */
+    protected $defaultOffset;
+
+    /**
+     * Type of the contained elements
+     *
+     * @var string $itemType
+     */
+    protected $itemType;
+
+    /**
+     * Provides a mapping for associative offset keys to integer ones, which allows for a more easy iteration process
+     *
+     * @var array $keyTracker
+     */
+    protected $keyTracker;
 
     /**
      * Default constructor
@@ -128,6 +157,7 @@ abstract class AbstractTypedList implements TypedListInterface, \Iterator
      *
      * @return int
      */
+    #[\ReturnTypeWillChange]
     public function count()
     {
         return count($this->container);
@@ -138,6 +168,7 @@ abstract class AbstractTypedList implements TypedListInterface, \Iterator
      *
      * @return mixed
      */
+    #[\ReturnTypeWillChange]
     public function current()
     {
 
@@ -190,6 +221,7 @@ abstract class AbstractTypedList implements TypedListInterface, \Iterator
      *
      * @return \ArrayIterator
      */
+    #[\ReturnTypeWillChange]
     public function getIterator()
     {
         return new \ArrayIterator($this->container);
@@ -233,6 +265,7 @@ abstract class AbstractTypedList implements TypedListInterface, \Iterator
      *
      * @return string|integer
      */
+    #[\ReturnTypeWillChange]
     public function key()
     {
         return isset($this->keyTracker[$this->currentPosition])?$this->keyTracker[$this->currentPosition]:$this->currentPosition;
@@ -243,6 +276,7 @@ abstract class AbstractTypedList implements TypedListInterface, \Iterator
      *
      * @return null
      */
+    #[\ReturnTypeWillChange]
     public function next()
     {
         ++$this->currentPosition;
@@ -253,6 +287,7 @@ abstract class AbstractTypedList implements TypedListInterface, \Iterator
      *
      * @return null
      */
+    #[\ReturnTypeWillChange]
     public function rewind()
     {
         $this->currentPosition = 0;
@@ -286,6 +321,7 @@ abstract class AbstractTypedList implements TypedListInterface, \Iterator
      *
      * @return boolean
      */
+    #[\ReturnTypeWillChange]
     public function valid()
     {
 

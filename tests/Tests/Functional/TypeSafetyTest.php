@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\TypeSafetyTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class TypeSafetyTest extends \PHPUnit_Framework_TestCase
+class TypeSafetyTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var \AppserverIo\Doppelgaenger\Tests\Data\TypeSafetyTestClass $typeSafetyTestClass Our test class
@@ -41,7 +41,7 @@ class TypeSafetyTest extends \PHPUnit_Framework_TestCase
     /**
      * Get our class
      */
-    public function __construct()
+    protected function setUp(): void
     {
         $this->typeSafetyTestClass = new TypeSafetyTestClass();
     }
@@ -51,10 +51,10 @@ class TypeSafetyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testBasicPreconditionFail1()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         $this->typeSafetyTestClass->iNeedStrings('stringer', 12);
     }
 
@@ -63,10 +63,10 @@ class TypeSafetyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testBasicPreconditionFail2()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         $this->typeSafetyTestClass->iNeedArrays('test', array());
     }
 
@@ -75,10 +75,10 @@ class TypeSafetyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testBasicPreconditionFail3()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         $this->typeSafetyTestClass->iNeedNumeric('four');
     }
 

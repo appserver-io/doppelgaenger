@@ -32,7 +32,7 @@ use AppserverIo\Doppelgaenger\StructureMap;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class StructureMapTest extends \PHPUnit_Framework_TestCase
+class StructureMapTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Directories that contain the data needed for tests
@@ -54,7 +54,7 @@ class StructureMapTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->dataDirs = array(__DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'Data');
 

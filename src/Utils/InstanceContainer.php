@@ -47,6 +47,7 @@ class InstanceContainer implements \ArrayAccess
      *
      * @link http://php.net/manual/en/arrayaccess.offsetexists.php
      */
+    #[\ReturnTypeWillChange]
     public function offsetExists($offset)
     {
         return isset(self::$container[$offset]);
@@ -61,6 +62,7 @@ class InstanceContainer implements \ArrayAccess
      *
      * @link http://php.net/manual/en/arrayaccess.offsetget.php
      */
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return self::$container[$offset];
@@ -76,6 +78,7 @@ class InstanceContainer implements \ArrayAccess
      *
      * @link http://php.net/manual/en/arrayaccess.offsetset.php
      */
+    #[\ReturnTypeWillChange]
     public function offsetSet($offset, $value)
     {
         self::$container[$offset] = $value;
@@ -90,6 +93,7 @@ class InstanceContainer implements \ArrayAccess
      *
      * @link http://php.net/manual/en/arrayaccess.offsetunset.php
      */
+    #[\ReturnTypeWillChange]
     public function offsetUnset($offset)
     {
         // Only offset if there even is a value

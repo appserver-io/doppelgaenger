@@ -35,7 +35,7 @@ use Herrera\Annotations\Tokens;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class AssertionTest extends \PHPUnit_Framework_TestCase
+class AssertionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -50,8 +50,14 @@ class AssertionTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
+        // the rules of the test class (v::string(), v::int(), v::object()) only exist in versions of the library
+        // whose classes have names that are reserved since PHP 7
+        if (!class_exists('Respect\Validation\Rules\String')) {
+            $this->markTestSkipped('Needs respect/validation 0.x, which can not be loaded since PHP 7.');
+        }
+
         $this->testClass = new RespectValidationTestClass();
     }
 
@@ -107,10 +113,10 @@ class AssertionTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testRespectValidationMultipleScalarRequireWorks1()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         $this->testClass->iRequireTwoStrings(1, 'string');
     }
 
@@ -120,10 +126,10 @@ class AssertionTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testRespectValidationMultipleScalarRequireWorks2()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         $this->testClass->iRequireTwoStrings('string', 1);
     }
 
@@ -133,10 +139,10 @@ class AssertionTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException
      */
     public function testRespectValidationSingleComplexInvariantWorks()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException::class);
         $iHaveTwoProperties = new \stdClass();
         $iHaveTwoProperties->name = 'iHaveTwoProperties';
         $iHaveTwoProperties->birthday = '2015-01-01';

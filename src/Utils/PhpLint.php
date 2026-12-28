@@ -70,7 +70,11 @@ class PhpLint
                 $result = true;
             }
 
-        } catch (\Exception $e) {
+        } catch (\ParseError $e) {
+            // eval() returned FALSE for syntax errors before PHP 7
+            $result = false;
+
+        } catch (\Throwable $e) {
             // Set the error reporting to the intended level and fail
             error_reporting($level);
             throw $e;

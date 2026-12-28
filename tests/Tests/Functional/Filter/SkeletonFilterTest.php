@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\Filter\SkeletonFilterTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class SkeletonFilterTest extends \PHPUnit_Framework_TestCase
+class SkeletonFilterTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class SkeletonFilterTest extends \PHPUnit_Framework_TestCase
     /**
      * Default constructor
      */
-    public function __construct()
+    protected function setUp(): void
     {
         $this->testClass = new SkeletonFilterTestClass();
     }

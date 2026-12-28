@@ -38,7 +38,7 @@ final class BasicChildTestClass extends BasicTestClass
      *
      * @return string
      */
-    public function concatSomeStuff($param17, $param2)
+    public function concatSomeStuff($param17, $param2, ?\Exception $param3 = null)
     {
         return (string)$param17 . $param2;
     }
@@ -49,7 +49,7 @@ final class BasicChildTestClass extends BasicTestClass
      *
      * @return array
      */
-    public function stringToArray($param1, $param2)
+    public function stringToArray($param1 = 'test', $param2 = null)
     {
         return array($param1 . $param2);
     }

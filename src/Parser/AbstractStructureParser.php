@@ -236,7 +236,6 @@ abstract class AbstractStructureParser extends AbstractParser implements Structu
                     break;
 
                 default:
-                    continue;
                     break;
             }
         }

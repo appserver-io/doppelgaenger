@@ -75,12 +75,12 @@ class AdviceFilter extends AbstractFilter
      *
      * @link http://www.php.net/manual/en/php-user-filter.filter.php
      */
-    public function filter($in, $out, &$consumed, $closing)
+    public function filter($in, $out, &$consumed, bool $closing): int
     {
         // get our buckets from the stream
         while ($bucket = stream_bucket_make_writeable($in)) {
             // get the tokens
-            $tokens = token_get_all($bucket->data);
+            $tokens = \AppserverIo\Doppelgaenger\Utils\Tokenizer::getAll($bucket->data);
 
             $functionDefinitions = $this->params['functionDefinitions'];
             $this->aspectRegister = $this->params['aspectRegister'];
@@ -187,9 +187,12 @@ class AdviceFilter extends AbstractFilter
                         foreach ($functionDefinition->getParameterDefinitions() as $parameterDefinition) {
                             $parameterNames[] = $parameterDefinition->name;
                         }
-                        $parameterAssignmentCode = 'list(' .
-                            implode(',', $parameterNames) .
-                            ') = array_values(' . ReservedKeywords::METHOD_INVOCATION_OBJECT . '->getParameters());';
+                        // methods without parameters do not need one, an empty list() is a compile error since PHP 7
+                        if (count($parameterNames) > 0) {
+                            $parameterAssignmentCode = 'list(' .
+                                implode(',', $parameterNames) .
+                                ') = array_values(' . ReservedKeywords::METHOD_INVOCATION_OBJECT . '->getParameters());';
+                        }
 
                         // insert the actual before code
                         $bucketData = str_replace(

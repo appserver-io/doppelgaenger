@@ -32,7 +32,7 @@ use AppserverIo\Doppelgaenger\Parser\ClassParser;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class ClassParserTest extends \PHPUnit_Framework_TestCase
+class ClassParserTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -52,7 +52,7 @@ class ClassParserTest extends \PHPUnit_Framework_TestCase
     /**
      * Default constructor
      */
-    public function __construct()
+    protected function setUp(): void
     {
         $filePath = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' .
             DIRECTORY_SEPARATOR . 'Data' . DIRECTORY_SEPARATOR . 'ParserTest' . DIRECTORY_SEPARATOR . 'BasicTestClass.php';

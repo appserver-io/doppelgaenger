@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\BasicChildTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class InheritanceTest extends \PHPUnit_Framework_TestCase
+class InheritanceTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
