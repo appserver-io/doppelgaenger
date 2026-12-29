@@ -32,7 +32,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\Aspects\MethodInvocationTestAspect;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class MethodInvocationTest extends \PHPUnit_Framework_TestCase
+class MethodInvocationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,21 +43,15 @@ class MethodInvocationTest extends \PHPUnit_Framework_TestCase
     protected $testClass;
 
     /**
-     * Default constructor
-     */
-    public function __construct()
-    {
-        // pipe the aspect through the generator to make it known
-        $aspect = new MethodInvocationTestAspect();
-    }
-
-    /**
      * Set up our test class
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
+        // pipe the aspect through the generator to make it known
+        $aspect = new MethodInvocationTestAspect();
+
         $this->testClass = new MethodInvocationTestClass();
         MethodInvocationTestClass::$staticStorage = null;
     }
@@ -103,10 +97,10 @@ class MethodInvocationTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException
      */
     public function testAfterThrowingCorrectExceptionInstance()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException::class);
         $this->testClass->iHaveAnAfterThrowingAdvice();
     }
 
@@ -117,10 +111,10 @@ class MethodInvocationTest extends \PHPUnit_Framework_TestCase
      *
      * @throws \Exception
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException
      */
     public function testAfterThrowingExceptionIsImmutable()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException::class);
         try {
             $this->testClass->iHaveAnExceptionAlteringThrowingAdvice();
 
@@ -171,10 +165,10 @@ class MethodInvocationTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \Exception
      */
     public function testAfterReturningWhichShouldNeverBeReached()
     {
+        $this->expectException(\Exception::class);
         $this->testClass->iHaveAnAfterReturningAdviceWhichIsNotReached();
         $this->assertNull(MethodInvocationTestClass::$staticStorage);
     }

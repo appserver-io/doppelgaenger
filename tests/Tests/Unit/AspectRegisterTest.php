@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\AspectRegister;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class AspectRegisterTest extends \PHPUnit_Framework_TestCase
+class AspectRegisterTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class AspectRegisterTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->aspectRegister = new AspectRegister();
     }

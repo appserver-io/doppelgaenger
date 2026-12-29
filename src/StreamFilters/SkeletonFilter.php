@@ -46,6 +46,13 @@ class SkeletonFilter extends AbstractFilter
 {
 
     /**
+     * The structure definition.
+     *
+     * @var mixed
+     */
+    protected $structureDefinition;
+
+    /**
      * Order number if filters are used as a stack, higher means below others
      *
      * @const integer FILTER_ORDER
@@ -157,7 +164,7 @@ class SkeletonFilter extends AbstractFilter
      *
      * @link http://www.php.net/manual/en/php-user-filter.filter.php
      */
-    public function filter($in, $out, &$consumed, $closing)
+    public function filter($in, $out, &$consumed, bool $closing): int
     {
         // make the params more prominent
         $this->structureDefinition = $this->params;
@@ -222,7 +229,7 @@ class SkeletonFilter extends AbstractFilter
      *          try {
      *              / DOPPELGAENGER_AROUND_JOINPOINT <FUNCTION_NAME> /
      *
-     *          } catch (\Exception $dgThrownExceptionObject) {
+     *          } catch (\Throwable $dgThrownExceptionObject) {
      *              / DOPPELGAENGER_AFTERTHROWING_JOINPOINT <FUNCTION_NAME> /
      *
      *              // rethrow the exception
@@ -254,8 +261,8 @@ class SkeletonFilter extends AbstractFilter
         ' . $functionDefinition->getDocBlock() . '
         ' . $functionDefinition->getHeader('definition') . '
         {
-            ' . ReservedKeywords::START_LINE_VARIABLE . ' = ' . (integer) $functionDefinition->getStartLine() . ';
-            ' . ReservedKeywords::END_LINE_VARIABLE . ' = ' . (integer) $functionDefinition->getEndLine() . ';
+            ' . ReservedKeywords::START_LINE_VARIABLE . ' = ' . (int) $functionDefinition->getStartLine() . ';
+            ' . ReservedKeywords::END_LINE_VARIABLE . ' = ' . (int) $functionDefinition->getEndLine() . ';
             ' . Placeholders::FUNCTION_BEGIN . $functionDefinition->getName() . Placeholders::PLACEHOLDER_CLOSE . '
             ';
 
@@ -289,7 +296,7 @@ class SkeletonFilter extends AbstractFilter
 
         // add the second part of the try/catch/finally block
         $code .= '
-            } catch (\Exception ' . ReservedKeywords::THROWN_EXCEPTION_OBJECT . ') {
+            } catch (\Throwable ' . ReservedKeywords::THROWN_EXCEPTION_OBJECT . ') {
                 ' . Placeholders::AFTERTHROWING_JOINPOINT . $functionDefinition->getName() . Placeholders::PLACEHOLDER_CLOSE . '
                 // rethrow the exception
                 throw ' . ReservedKeywords::THROWN_EXCEPTION_OBJECT . ';
@@ -323,8 +330,9 @@ class SkeletonFilter extends AbstractFilter
         ';
 
         // last of all: the "after returning" join-point and the final return from the proxy
+        // a constructor must not return anything
         $code .= '    ' . Placeholders::AFTERRETURNING_JOINPOINT . $functionDefinition->getName() . Placeholders::PLACEHOLDER_CLOSE . '
-            return ' . ReservedKeywords::RESULT . ';
+            ' . ($functionDefinition->getName() === '__construct' ? '' : 'return ' . ReservedKeywords::RESULT . ';') . '
         }
         ';
 

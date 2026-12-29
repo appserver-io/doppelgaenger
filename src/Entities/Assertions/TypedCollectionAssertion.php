@@ -79,7 +79,7 @@ class TypedCollectionAssertion extends AbstractAssertion
         }
 
         // build up the check itself
-        $code = 'count(array_filter(' . $this->operand . ', function(&$value)
+        $code = 'count(array_filter(' . $this->operand . ', function($value)
             {
                 if (!' . $validationString . ') {
                     return true;

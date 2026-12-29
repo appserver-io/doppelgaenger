@@ -62,7 +62,7 @@ class ParentTestClass
      * @Ensures("$this->size() == $dgOld->size() + 1")
      * @Ensures("$this->peek() == $obj")
      */
-    public function push(\Object $obj)
+    public function push(object $obj)
     {
 
     }

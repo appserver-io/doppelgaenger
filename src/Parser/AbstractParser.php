@@ -105,9 +105,9 @@ abstract class AbstractParser implements ParserInterface
     public function __construct(
         $file,
         Config $config,
-        StructureDefinitionHierarchy $structureDefinitionHierarchy = null,
-        StructureMap $structureMap = null,
-        StructureDefinitionInterface $currentDefinition = null,
+        ?StructureDefinitionHierarchy $structureDefinitionHierarchy = null,
+        ?StructureMap $structureMap = null,
+        ?StructureDefinitionInterface $currentDefinition = null,
         array $tokens = array()
     ) {
         $this->config = $config;
@@ -119,7 +119,7 @@ abstract class AbstractParser implements ParserInterface
             }
 
             // Get all the tokens and count them
-            $this->tokens = token_get_all(file_get_contents($file));
+            $this->tokens = \AppserverIo\Doppelgaenger\Utils\Tokenizer::getAll(file_get_contents($file));
 
         } else {
             $this->tokens = $tokens;

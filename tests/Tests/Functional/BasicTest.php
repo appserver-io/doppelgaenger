@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\BasicTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class BasicTest extends \PHPUnit_Framework_TestCase
+class BasicTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class BasicTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->testClass = new BasicTestClass();
     }
@@ -67,11 +67,11 @@ class BasicTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException
-     * @expectedExceptionMessageRegExp /Failed invariant .+/
      */
     public function testInvariantBreaks()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenInvariantException::class);
+        $this->expectExceptionMessageMatches('/Failed invariant .+/');
         $this->testClass->iBreakTheInvariant();
     }
 
@@ -93,11 +93,11 @@ class BasicTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
-     * @expectedExceptionMessageRegExp /Failed precondition .+/
      */
     public function testParamTypingSinglePrecondition1()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
+        $this->expectExceptionMessageMatches('/Failed precondition .+/');
         $this->testClass->stringToArray(13);
     }
 
@@ -106,10 +106,10 @@ class BasicTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testParamTypingSinglePrecondition2()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         $this->testClass->stringToWelcome(34);
     }
 
@@ -118,10 +118,10 @@ class BasicTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException
      */
     public function testParamTypingMultiplePreconditions()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPreconditionException::class);
         $this->testClass->concatSomeStuff("26", array(), new \Exception());
     }
 
@@ -130,11 +130,11 @@ class BasicTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
-     * @expectedExceptionMessageRegExp /Failed postcondition .+/
      */
     public function testBrokenPostcondition()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
+        $this->expectExceptionMessageMatches('/Failed postcondition .+/');
         $this->testClass->stringToWelcomeUnchecked('wrong person');
     }
 }

@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Utils\PhpLint;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class PhpLintTest extends \PHPUnit_Framework_TestCase
+class PhpLintTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

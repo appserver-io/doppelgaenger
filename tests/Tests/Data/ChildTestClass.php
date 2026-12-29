@@ -66,7 +66,7 @@ class ChildTestClass extends ParentTestClass
     /**
      * @Ensures("in_array($obj, $this->elements)")
      */
-    public function push(\Object $obj)
+    public function push(object $obj)
     {
         return array_push($this->elements, $obj);
     }

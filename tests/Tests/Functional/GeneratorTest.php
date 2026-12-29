@@ -37,7 +37,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\GeneratorTest\MethodVariantionsTestClas
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class GeneratorTest extends \PHPUnit_Framework_TestCase
+class GeneratorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -127,10 +127,10 @@ class GeneratorTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
     public function testCustomClassProcessing()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException::class);
         $testClass = new CustomProcessingTestClass();
         $testClass->iHaveNoCustomProcessing();
     }
@@ -140,10 +140,10 @@ class GeneratorTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testCustomMethodProcessing()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         $testClass = new CustomProcessingTestClass();
         $testClass->iHaveACustomExceptionProcessing();
     }
@@ -169,10 +169,10 @@ class GeneratorTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException
      */
     public function testCustomMethodOnlyProcessing1()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Tests\TestLoggerUsedException::class);
         $testClass = new LocalCustomProcessingTestClass();
         $testClass->iHaveACustomLoggingProcessing();
     }
@@ -183,10 +183,10 @@ class GeneratorTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException
      */
     public function testCustomMethodOnlyProcessing2()
     {
+        $this->expectException(\AppserverIo\Psr\MetaobjectProtocol\Dbc\BrokenPostconditionException::class);
         $testClass = new LocalCustomProcessingTestClass();
         $testClass->iHaveACustomExceptionProcessing();
     }

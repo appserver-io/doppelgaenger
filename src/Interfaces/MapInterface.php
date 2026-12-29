@@ -71,7 +71,7 @@ interface MapInterface
      *
      * TODO implement this in the implementing classes
      */
-    public function update(Structure $structure = null);
+    public function update(?Structure $structure = null);
 
     /**
      * Will return the entry specified by it's identifier.

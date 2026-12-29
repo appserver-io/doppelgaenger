@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\InterfaceClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class InterfaceTest extends \PHPUnit_Framework_TestCase
+class InterfaceTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test proper handling of classes which implement an interface

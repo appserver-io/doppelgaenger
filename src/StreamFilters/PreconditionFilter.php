@@ -64,12 +64,12 @@ class PreconditionFilter extends AbstractFilter
      *
      * @link http://www.php.net/manual/en/php-user-filter.filter.php
      */
-    public function filter($in, $out, &$consumed, $closing)
+    public function filter($in, $out, &$consumed, bool $closing): int
     {
         // Get our buckets from the stream
         while ($bucket = stream_bucket_make_writeable($in)) {
             // Get the tokens
-            $tokens = token_get_all($bucket->data);
+            $tokens = \AppserverIo\Doppelgaenger\Utils\Tokenizer::getAll($bucket->data);
 
             // Go through the tokens and check what we found
             $tokensCount = count($tokens);

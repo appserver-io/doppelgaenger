@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Entities\Assertions\AssertionFactory;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class AssertionFactoryTest extends \PHPUnit_Framework_TestCase
+class AssertionFactoryTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Instance of our test class
@@ -45,7 +45,7 @@ class AssertionFactoryTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->testClass = new AssertionFactory();
     }

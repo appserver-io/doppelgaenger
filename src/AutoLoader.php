@@ -73,7 +73,7 @@ class AutoLoader
      *
      * @param \AppserverIo\Doppelgaenger\Config|null $config An already existing config instance
      */
-    public function __construct(Config $config = null)
+    public function __construct(?Config $config = null)
     {
         // If we got a config we can use it, if not we will get a context less config instance
         if (is_null($config)) {

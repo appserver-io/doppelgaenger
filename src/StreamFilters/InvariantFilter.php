@@ -65,7 +65,7 @@ class InvariantFilter extends AbstractFilter
      *
      * @link http://www.php.net/manual/en/php-user-filter.filter.php
      */
-    public function filter($in, $out, &$consumed, $closing)
+    public function filter($in, $out, &$consumed, bool $closing): int
     {
         $structureDefinition = $this->params;
 

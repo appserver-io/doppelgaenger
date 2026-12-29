@@ -233,11 +233,11 @@ class MethodInvocation implements MethodInvocationInterface
     /**
      * Used to injection the thrown exception, if any
      *
-     * @param \Exception $thrownException The exception instance to inject
+     * @param \Throwable $thrownException The exception instance to inject
      *
      * @return null
      */
-    public function injectThrownException(\Exception $thrownException)
+    public function injectThrownException(\Throwable $thrownException)
     {
         $this->thrownException = $thrownException;
     }
@@ -306,10 +306,10 @@ class MethodInvocation implements MethodInvocationInterface
                 $this->result = call_user_func_array($callback, array($this));
 
             } else {
-                $this->result = call_user_func_array($callback, $this->getParameters());
+                $this->result = call_user_func_array($callback, array_values($this->getParameters()));
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             $this->thrownException = $e;
             throw $e;
         }

@@ -48,7 +48,7 @@ abstract class AbstractFilter extends \php_user_filter implements StreamFilterIn
      *
      * @link http://www.php.net/manual/en/class.php-user-filter.php
      */
-    public $filtername = __CLASS__;
+    public string $filtername = __CLASS__;
 
     /**
      * The parameter(s) we get passed when appending the filter to a stream
@@ -57,7 +57,7 @@ abstract class AbstractFilter extends \php_user_filter implements StreamFilterIn
      *
      * @link http://www.php.net/manual/en/class.php-user-filter.php
      */
-    public $params;
+    public mixed $params;
 
     /**
      * A member to be used to buffer stream buckets into if needed
@@ -141,7 +141,7 @@ abstract class AbstractFilter extends \php_user_filter implements StreamFilterIn
      *
      * @link http://www.php.net/manual/en/php-user-filter.filter.php
      */
-    public function filter($in, $out, &$consumed, $closing)
+    public function filter($in, $out, &$consumed, bool $closing): int
     {
         // before we get started we might prepare something
         $this->prepare();

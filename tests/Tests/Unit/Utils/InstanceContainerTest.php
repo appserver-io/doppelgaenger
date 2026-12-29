@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Utils\InstanceContainer;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class InstanceContainerTest extends \PHPUnit_Framework_TestCase
+class InstanceContainerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Container instance to be used for tests that do not rely on the static stay
@@ -45,7 +45,7 @@ class InstanceContainerTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->container = new InstanceContainer();
         $this->container[__CLASS__] = 'value';

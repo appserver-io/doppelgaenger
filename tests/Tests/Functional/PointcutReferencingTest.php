@@ -33,7 +33,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\Advised\PointcutWildcardTestClass2;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class PointcutReferencingTest extends \PHPUnit_Framework_TestCase
+class PointcutReferencingTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -48,7 +48,7 @@ class PointcutReferencingTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->testClass = new PointcutReferencingTestClass();
         PointcutReferencingTestClass::$staticStorage = null;
@@ -76,10 +76,10 @@ class PointcutReferencingTest extends \PHPUnit_Framework_TestCase
      *
      * @throws \Exception
      *
-     * @expectedException \Exception
      */
     public function testPointcutAfterSelection()
     {
+        $this->expectException(\Exception::class);
         $this->testClass->iHaveAnAfterAdviceAndReturnSomething();
         $methodInvocation = PointcutReferencingTestClass::$staticStorage;
 
@@ -107,10 +107,10 @@ class PointcutReferencingTest extends \PHPUnit_Framework_TestCase
      *
      * @throws \Exception
      *
-     * @expectedException \Exception
      */
     public function testPointcutAfterReturningSelection()
     {
+        $this->expectException(\Exception::class);
         $this->testClass->iHaveAnAfterReturningAdviceAndReturnSomething();
         $methodInvocation = PointcutReferencingTestClass::$staticStorage;
 
@@ -136,10 +136,10 @@ class PointcutReferencingTest extends \PHPUnit_Framework_TestCase
      *
      * @throws \Exception
      *
-     * @expectedException \Exception
      */
     public function testPointcutAfterThrowingSelection()
     {
+        $this->expectException(\Exception::class);
         $this->testClass->iHaveAnAfterThrowingAdviceAndReturnSomething();
         $this->assertNull(PointcutReferencingTestClass::$staticStorage);
 

@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Mocks\Entities\Pointcuts\MockAbstractSignatu
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class AbstractSignaturePointcutTest extends \PHPUnit_Framework_TestCase
+class AbstractSignaturePointcutTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class AbstractSignaturePointcutTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->pointcut = new MockAbstractSignaturePointcut('', false);
     }
@@ -56,7 +56,7 @@ class AbstractSignaturePointcutTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @dataProvider testStraightenExpressionProvider
+     * @dataProvider straightenExpressionProvider
      */
     public function testStraightenExpression($callType, $function, $structure)
     {
@@ -65,7 +65,7 @@ class AbstractSignaturePointcutTest extends \PHPUnit_Framework_TestCase
         $this->pointcut->structure = $structure;
         $this->pointcut->expression = $structure . $callType . $function;
 
-        $definition = $this->getMock('\AppserverIo\Doppelgaenger\Entities\Definitions\FunctionDefinition');
+        $definition = $this->getMockBuilder('\AppserverIo\Doppelgaenger\Entities\Definitions\FunctionDefinition')->getMock();
         $definition->expects($this->once())
             ->method('getStructureName')
             ->will($this->returnValue('\AppserverIo\Doppelgaenger\Entities\Definitions\Structure'));
@@ -84,7 +84,7 @@ class AbstractSignaturePointcutTest extends \PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    public static function testStraightenExpressionProvider()
+    public static function straightenExpressionProvider()
     {
         return array(
             array('->', '\AppserverIo\Doppelgaenger\Entities\Definitions\*', '*'),

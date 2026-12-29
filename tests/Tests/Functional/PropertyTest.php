@@ -31,7 +31,7 @@ use AppserverIo\Doppelgaenger\Tests\Data\PropertyTestClass;
  * @link      https://github.com/appserver-io/doppelgaenger
  * @link      http://www.appserver.io/
  */
-class PropertyTest extends \PHPUnit_Framework_TestCase
+class PropertyTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var \AppserverIo\Doppelgaenger\Tests\Data\PropertyTestClass $propertyTestClass Our test class
@@ -41,7 +41,7 @@ class PropertyTest extends \PHPUnit_Framework_TestCase
     /**
      * We need the test class from the beginning
      */
-    public function __construct()
+    protected function setUp(): void
     {
         $this->propertyTestClass = new PropertyTestClass();
     }
@@ -51,10 +51,10 @@ class PropertyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Exceptions\MissingPropertyException
      */
     public function testMissingPropertyRead()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Exceptions\MissingPropertyException::class);
         $test = $this->propertyTestClass->notExistingProperty;
     }
 
@@ -63,10 +63,10 @@ class PropertyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Exceptions\MissingPropertyException
      */
     public function testMissingPropertyWrite()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Exceptions\MissingPropertyException::class);
         $this->propertyTestClass->notExistingProperty = 'test';
     }
 
@@ -75,10 +75,10 @@ class PropertyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException
      */
     public function testPrivatePropertyWrite()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException::class);
         $this->propertyTestClass->privateNonCheckedProperty = 'test';
     }
 
@@ -87,10 +87,10 @@ class PropertyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException
      */
     public function testPrivatePropertyRead()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException::class);
         $test = $this->propertyTestClass->privateNonCheckedProperty;
     }
 
@@ -99,10 +99,10 @@ class PropertyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException
      */
     public function testPrivateCheckedPropertyWrite()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException::class);
         $this->propertyTestClass->privateCheckedProperty = 'test';
     }
 
@@ -111,10 +111,10 @@ class PropertyTest extends \PHPUnit_Framework_TestCase
      *
      * @return null
      *
-     * @expectedException \AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException
      */
     public function testPrivateCheckedPropertyRead()
     {
+        $this->expectException(\AppserverIo\Doppelgaenger\Exceptions\InvalidArgumentException::class);
         $test = $this->propertyTestClass->privateCheckedProperty;
     }
 

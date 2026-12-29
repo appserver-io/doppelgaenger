@@ -93,7 +93,7 @@ class AnnotationParser extends AbstractParser
         $file,
         Config $config,
         array & $tokens = array(),
-        StructureDefinitionInterface $currentDefinition = null
+        ?StructureDefinitionInterface $currentDefinition = null
     ) {
         $this->config = $config;
 
@@ -335,7 +335,7 @@ class AnnotationParser extends AbstractParser
             try {
                 $assertion = $assertionFactory->getInstance($annotation);
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 error_log($e->getMessage());
                 continue;
             }
