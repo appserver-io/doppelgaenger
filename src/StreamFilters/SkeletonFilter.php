@@ -26,6 +26,7 @@ use AppserverIo\Doppelgaenger\Dictionaries\Placeholders;
 use AppserverIo\Doppelgaenger\Dictionaries\ReservedKeywords;
 use AppserverIo\Doppelgaenger\Interfaces\StructureDefinitionInterface;
 use AppserverIo\Doppelgaenger\Utils\Parser;
+use AppserverIo\Doppelgaenger\Utils\Tokenizer;
 use AppserverIo\Doppelgaenger\Entities\Definitions\ClassDefinition;
 use AppserverIo\Doppelgaenger\Entities\Definitions\InterfaceDefinition;
 use AppserverIo\Doppelgaenger\Entities\Definitions\TraitDefinition;
@@ -139,6 +140,9 @@ class SkeletonFilter extends AbstractFilter
 
         // substitute the original function declarations for the renamed ones
         $this->substituteFunctionHeaders($this->bucketBuffer, $this->structureDefinition);
+
+        // the renamed constructor must not promote its parameters, that is up to the skeleton
+        $this->substitutePromotedParameters($this->bucketBuffer);
 
         // mark the end of the structure as this is an important hook for other things to be woven
         $lastIndex = $this->findLastStructureIndex($this->bucketBuffer, $this->structureDefinition->getName(), $this->structureDefinition->getType());
@@ -393,6 +397,72 @@ class SkeletonFilter extends AbstractFilter
 
         // still here? That seems to be wrong
         return false;
+    }
+
+    /**
+     * Will turn the promoted parameters of the original constructor into common ones, as PHP allows them for a method
+     * with the name __construct only. The skeleton has that name and still promotes them.
+     * If an advice altered a parameter, the property still has the former value, so the original constructor assigns it.
+     *
+     * @param string $bucketData Payload of the currently filtered bucket
+     *
+     * @return void
+     */
+    protected function substitutePromotedParameters(& $bucketData)
+    {
+        // most structures do not have a constructor
+        $constructorName = '__construct' . ReservedKeywords::ORIGINAL_FUNCTION_SUFFIX;
+        if (strpos($bucketData, 'function ' . $constructorName . '(') === false) {
+            return;
+        }
+
+        $code = '';
+        $assignments = '';
+        $isConstructor = false;
+        $isPromoted = false;
+        $bracketCounter = 0;
+        $previous = null;
+        $tokens = Tokenizer::getAll($bucketData);
+        foreach ($tokens as $key => $token) {
+            $text = is_array($token) ? $token[1] : $token;
+
+            // did we reach the parameters of the constructor?
+            if (is_array($token) && $token[0] === T_STRING && $text === $constructorName && $tokens[$key - 2][0] === T_FUNCTION) {
+                $isConstructor = true;
+
+            } elseif ($isConstructor && $text === '(') {
+                $bracketCounter++;
+
+            } elseif ($isConstructor && $text === ')') {
+                $bracketCounter--;
+
+            } elseif ($isConstructor && $bracketCounter === 0 && $text === '{') {
+                // this is the body, so we are done with the parameters
+                $text .= $assignments;
+                $isConstructor = false;
+
+            } elseif ($isConstructor && $bracketCounter === 1 && is_array($token)) {
+                // constants and cases of an enum can have the name of a modifier, e. g. Visibility::PRIVATE
+                if ($previous !== T_DOUBLE_COLON && preg_match('/^((public|protected|private)(\(set\))?|readonly|final)$/i', $text)) {
+                    $text = '';
+                    $isPromoted = true;
+
+                } elseif ($isPromoted && $token[0] === T_VARIABLE) {
+                    // NAN is not identical to itself, but a readonly property must not be assigned twice
+                    $property = '$this->' . substr($text, 1);
+                    $assignments .= sprintf(' if (%1$s !== %2$s && %2$s === %2$s) { %1$s = %2$s; }', $property, $text);
+                    $isPromoted = false;
+                }
+            }
+
+            // remember the last token that has a meaning
+            if (is_array($token) === false || in_array($token[0], array(T_WHITESPACE, T_COMMENT, T_DOC_COMMENT)) === false) {
+                $previous = is_array($token) ? $token[0] : $token;
+            }
+            $code .= $text;
+        }
+
+        $bucketData = $code;
     }
 
     /**
