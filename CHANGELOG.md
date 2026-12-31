@@ -1,3 +1,13 @@
+# Version 2.0.1
+
+## Bugfixes
+
+* Classes with promoted constructor parameters do not end in a fatal error any more
+
+## Features
+
+* None
+
 # Version 2.0.0
 
 ## Bugfixes
