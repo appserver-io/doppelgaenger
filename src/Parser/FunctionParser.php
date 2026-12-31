@@ -29,7 +29,6 @@ use AppserverIo\Doppelgaenger\Entities\Lists\ParameterDefinitionList;
 use AppserverIo\Doppelgaenger\Dictionaries\ReservedKeywords;
 use AppserverIo\Psr\MetaobjectProtocol\Dbc\Annotations\Ensures;
 use AppserverIo\Psr\MetaobjectProtocol\Dbc\Annotations\Requires;
-use AppserverIo\Doppelgaenger\Utils\Parser;
 
 /**
  * This class implements a parser to find all useful information in function definitions
@@ -283,92 +282,95 @@ class FunctionParser extends AbstractParser
      * @param array $tokens The token array
      *
      * @return \AppserverIo\Doppelgaenger\Entities\Lists\ParameterDefinitionList
-     *
-     * TODO Does this have to be this long?
      */
     public function getParameterDefinitionList(
         array $tokens
     ) {
-        // Check the tokens
-        $parameterString = '';
         $parameterDefinitionList = new ParameterDefinitionList();
+
+        // the parameters start with the first bracket after the function keyword
         $tokenCount = count($tokens);
-        for ($i = 0; $i < $tokenCount; $i++) {
-            // If we got the function definition, no scan everything from the first ( to the next )
-            if ($tokens[$i][0] === T_FUNCTION) {
-                $bracketPassed = null;
-                for ($j = $i; $j < $tokenCount; $j++) {
-                    // If we got the function definition, no scan everything from the first ( to the closing )
-                    if ($tokens[$j] === '(') {
-                        if ($bracketPassed === null) {
-                            $bracketPassed = 1;
-                            // We do not want to get this token as well.
-                            continue;
-
-                        } else {
-                            $bracketPassed++;
-                        }
-                    }
-
-                    // We got A closing bracket, decrease the counter
-                    if ($tokens[$j] === ')') {
-                        $bracketPassed--;
-                    }
-
-                    if ($bracketPassed > 0 && $bracketPassed !== null) {
-                        // Collect what we get
-                        if (is_array($tokens[$j])) {
-                            $parameterString .= $tokens[$j][1];
-
-                        } else {
-                            $parameterString .= $tokens[$j];
-                        }
-                    } elseif ($bracketPassed !== null) {
-                        // If we got the closing bracket we can leave both loops
-                        break 2;
-                    }
-                }
-            }
+        $position = 0;
+        while ($position < $tokenCount && $tokens[$position][0] !== T_FUNCTION) {
+            $position++;
+        }
+        while ($position < $tokenCount && $tokens[$position] !== '(') {
+            $position++;
         }
 
-        // Now lets analyse what we got
-        $parameterStrings = explode(',', $parameterString);
-        $parserUtils = new Parser();
-        foreach ($parameterStrings as $key => $param) {
-            if ($parserUtils->getBracketCount($param, '(') > 0) {
-                $param = $param . ', ' . $parameterStrings[$key + 1];
-                unset($parameterStrings[$key + 1]);
+        // only a comma, that is not within another bracket, separates two parameters
+        $bracketCounter = 1;
+        $parameterTokens = array();
+        for ($i = $position + 1; $i < $tokenCount && $bracketCounter > 0; $i++) {
+            if (in_array($tokens[$i], array('(', '[', '{'), true) || $tokens[$i][0] === T_ATTRIBUTE) {
+                $bracketCounter++;
+
+            } elseif (in_array($tokens[$i], array(')', ']', '}'), true)) {
+                $bracketCounter--;
             }
 
-            $param = trim($param);
-            $paramPieces = explode('$', $param);
-
-            // Get a new ParameterDefinition
-            $parameterDefinition = new ParameterDefinition();
-
-            // we either get one or two pieces
-            if (count($paramPieces) === 1) {
-                continue;
-
-            } elseif (count($paramPieces) === 2) {
-                $parameterDefinition->type = trim($paramPieces[0]);
-
-                // We might have an overload going on
-                $nameArray = explode('=', $paramPieces[1]);
-                $parameterDefinition->name = '$' . trim($nameArray[0]);
-
-                // check if we got a default value for overloading
-                if (isset($nameArray[1])) {
-                    unset($nameArray[0]);
-                    $parameterDefinition->defaultValue = trim(implode('=', $nameArray));
+            if ($bracketCounter === 0 || ($bracketCounter === 1 && $tokens[$i] === ',')) {
+                // there is nothing between the brackets of an empty list or after a trailing comma
+                $parameterDefinition = $this->getParameterDefinition($parameterTokens);
+                if ($parameterDefinition !== null) {
+                    $parameterDefinitionList->add($parameterDefinition);
                 }
-            }
+                $parameterTokens = array();
 
-            // Add the definition to the list
-            $parameterDefinitionList->add($parameterDefinition);
+            } else {
+                $parameterTokens[] = $tokens[$i];
+            }
         }
 
         return $parameterDefinitionList;
+    }
+
+    /**
+     * Will return the definition of one parameter
+     *
+     * @param array $tokens The tokens of this parameter
+     *
+     * @return \AppserverIo\Doppelgaenger\Entities\Definitions\ParameterDefinition|null The definition, NULL if there is no parameter
+     */
+    protected function getParameterDefinition(array $tokens)
+    {
+        $type = '';
+        $name = null;
+        $defaultValue = null;
+        foreach ($tokens as $token) {
+            // the definition ends up on one line with others, which a comment could hide
+            if ($token[0] === T_COMMENT) {
+                continue;
+            }
+
+            $text = is_array($token) ? $token[1] : $token;
+            if ($defaultValue !== null) {
+                $defaultValue .= $text;
+
+            } elseif ($name !== null) {
+                // everything after the first equals sign is the default value
+                if ($token === '=') {
+                    $defaultValue = '';
+                }
+
+            } elseif ($token[0] === T_VARIABLE) {
+                $name = $text;
+
+            } else {
+                $type .= $text;
+            }
+        }
+
+        if ($name === null) {
+            return null;
+        }
+
+        $parameterDefinition = new ParameterDefinition();
+        $parameterDefinition->type = trim($type);
+        $parameterDefinition->name = $name;
+        $parameterDefinition->defaultValue = trim((string) $defaultValue);
+
+        return $parameterDefinition;
     }
 
     /**

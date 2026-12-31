@@ -1,3 +1,13 @@
+# Version 2.0.1
+
+## Bugfixes
+
+* Commas and dollar signs in default values, attributes and comments do not break the parameters of a method any more
+
+## Features
+
+* None
+
 # Version 2.0.0
 
 ## Bugfixes
