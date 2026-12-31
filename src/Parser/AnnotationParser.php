@@ -21,7 +21,9 @@
 namespace AppserverIo\Doppelgaenger\Parser;
 
 use AppserverIo\Doppelgaenger\Entities\Assertions\AssertionFactory;
+use AppserverIo\Doppelgaenger\Entities\Assertions\InstanceAssertion;
 use AppserverIo\Doppelgaenger\Entities\Assertions\RawAssertion;
+use AppserverIo\Doppelgaenger\Entities\Assertions\TypeAssertion;
 use AppserverIo\Doppelgaenger\Entities\Assertions\TypedCollectionAssertion;
 use AppserverIo\Doppelgaenger\Entities\Definitions\AttributeDefinition;
 use AppserverIo\Doppelgaenger\Entities\Definitions\FunctionDefinition;
@@ -29,6 +31,7 @@ use AppserverIo\Doppelgaenger\Entities\Joinpoint;
 use AppserverIo\Doppelgaenger\Entities\Lists\AssertionList;
 use AppserverIo\Doppelgaenger\Entities\Assertions\ChainedAssertion;
 use AppserverIo\Doppelgaenger\Config;
+use AppserverIo\Doppelgaenger\Entities\Lists\ParameterDefinitionList;
 use AppserverIo\Doppelgaenger\Entities\Lists\PointcutExpressionList;
 use AppserverIo\Doppelgaenger\Entities\PointcutExpression;
 use AppserverIo\Doppelgaenger\Exceptions\ParserException;
@@ -277,14 +280,15 @@ class AnnotationParser extends AbstractParser
     /**
      * Will get the conditions for a certain assertion indicating keyword like @requires or, if configured, @param
      *
-     * @param string       $docBlock         The DocBlock to search in
-     * @param string       $conditionKeyword The keyword we are searching for, use assertion defining tags here!
-     * @param boolean|null $privateContext   If we have to mark the parsed annotations as having a private context
-     *                                       as we would have trouble finding out for ourselves.
+     * @param string                       $docBlock         The DocBlock to search in
+     * @param string                       $conditionKeyword The keyword we are searching for, use assertion defining tags here!
+     * @param boolean|null                 $privateContext   If we have to mark the parsed annotations as having a private context
+     *                                                       as we would have trouble finding out for ourselves.
+     * @param ParameterDefinitionList|null $parameters       The parameters of the function the DocBlock belongs to
      *
      * @return boolean|\AppserverIo\Doppelgaenger\Entities\Lists\AssertionList
      */
-    public function getConditions($docBlock, $conditionKeyword, $privateContext = null)
+    public function getConditions($docBlock, $conditionKeyword, $privateContext = null, ?ParameterDefinitionList $parameters = null)
     {
         // There are only 3 valid condition types
         if ($conditionKeyword !== Requires::ANNOTATION && $conditionKeyword !== Ensures::ANNOTATION
@@ -333,7 +337,9 @@ class AnnotationParser extends AbstractParser
         foreach ($annotations as $annotation) {
             // try to create assertion instances for all annotations
             try {
-                $assertion = $assertionFactory->getInstance($annotation);
+                $assertion = $this->isVariadicParameter($annotation, $parameters) ?
+                    $this->createVariadicAssertion($assertionFactory, $annotation) :
+                    $assertionFactory->getInstance($annotation);
 
             } catch (\Throwable $e) {
                 error_log($e->getMessage());
@@ -358,6 +364,52 @@ class AnnotationParser extends AbstractParser
         }
 
         return $result;
+    }
+
+    /**
+     * Does the annotation describe a variadic parameter? It can be documented with or without the dots.
+     *
+     * @param \stdClass                    $annotation The annotation
+     * @param ParameterDefinitionList|null $parameters The parameters of the function
+     *
+     * @return boolean
+     */
+    protected function isVariadicParameter(\stdClass $annotation, ?ParameterDefinitionList $parameters = null)
+    {
+        if ($annotation->name !== 'param' || $parameters === null) {
+            return false;
+        }
+
+        foreach ($parameters as $parameter) {
+            if ($parameter->isVariadic() && $parameter->name === ltrim($annotation->values['operand'], '&.')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Will create the assertion for a variadic parameter. The documented type is the one of each value, not that of
+     * the array the function gets. Only a single type can be checked for each value.
+     *
+     * @param AssertionFactory $assertionFactory The factory to create the assertion for one value with
+     * @param \stdClass        $annotation       The annotation of the parameter
+     *
+     * @return TypedCollectionAssertion|boolean The assertion, FALSE if there is nothing to check
+     */
+    protected function createVariadicAssertion(AssertionFactory $assertionFactory, \stdClass $annotation)
+    {
+        $operand = ltrim($annotation->values['operand'], '&.');
+        $assertion = $assertionFactory->getInstance($annotation);
+        if ($assertion instanceof TypeAssertion) {
+            return new TypedCollectionAssertion($operand, $assertion->type);
+
+        } elseif ($assertion instanceof InstanceAssertion) {
+            return new TypedCollectionAssertion($operand, $assertion->class);
+        }
+
+        return false;
     }
 
     /**
