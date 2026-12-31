@@ -114,17 +114,25 @@ class MethodInvocation implements MethodInvocationInterface
     protected $visibility;
 
     /**
+     * Position of the variadic parameter, NULL if there is none
+     *
+     * @var integer|null $variadicPosition
+     */
+    protected $variadicPosition;
+
+    /**
      * Default constructor
      *
-     * @param array<callable> $callbackChain Callback which allows to call the initially invoked
-     * @param object          $context       The context in which the invocation happens e.g. $this
-     * @param boolean         $isAbstract    Is the function abstract?
-     * @param boolean         $isFinal       Is the function final?
-     * @param boolean         $isStatic      Is the method static?
-     * @param string          $name          The name of the function
-     * @param array           $parameters    Array of parameters of the form <PARAMETER_NAME> => <PARAMETER_VALUE>
-     * @param string          $structureName Name of the structure (class/trait/...) which contains the method
-     * @param string          $visibility    Visibility of the method
+     * @param array<callable> $callbackChain    Callback which allows to call the initially invoked
+     * @param object          $context          The context in which the invocation happens e.g. $this
+     * @param boolean         $isAbstract       Is the function abstract?
+     * @param boolean         $isFinal          Is the function final?
+     * @param boolean         $isStatic         Is the method static?
+     * @param string          $name             The name of the function
+     * @param array           $parameters       Array of parameters of the form <PARAMETER_NAME> => <PARAMETER_VALUE>
+     * @param string          $structureName    Name of the structure (class/trait/...) which contains the method
+     * @param string          $visibility       Visibility of the method
+     * @param integer|null    $variadicPosition Position of the variadic parameter, NULL if there is none
      */
     public function __construct(
         $callbackChain,
@@ -135,7 +143,8 @@ class MethodInvocation implements MethodInvocationInterface
         $name,
         array $parameters,
         $structureName,
-        $visibility
+        $visibility,
+        $variadicPosition = null
     ) {
         $this->callbackChain = $callbackChain;
         $this->context = $context;
@@ -146,6 +155,7 @@ class MethodInvocation implements MethodInvocationInterface
         $this->parameters = $parameters;
         $this->structureName = $structureName;
         $this->visibility = $visibility;
+        $this->variadicPosition = $variadicPosition;
     }
 
     /**
@@ -306,7 +316,13 @@ class MethodInvocation implements MethodInvocationInterface
                 $this->result = call_user_func_array($callback, array($this));
 
             } else {
-                $this->result = call_user_func_array($callback, array_values($this->getParameters()));
+                // the variadic parameter holds an array that has to be passed as single parameters again
+                $parameters = array_values($this->getParameters());
+                if ($this->variadicPosition !== null && is_array($parameters[$this->variadicPosition] ?? null)) {
+                    $values = array_pop($parameters);
+                    $parameters = array_merge($parameters, $values);
+                }
+                $this->result = call_user_func_array($callback, $parameters);
             }
 
         } catch (\Throwable $e) {

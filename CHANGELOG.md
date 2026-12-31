@@ -1,3 +1,13 @@
+# Version 2.0.1
+
+## Bugfixes
+
+* Methods with a variadic parameter get each value again instead of one array, also with advices and a documented type
+
+## Features
+
+* None
+
 # Version 2.0.0
 
 ## Bugfixes

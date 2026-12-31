@@ -437,6 +437,24 @@ class FunctionDefinition extends AbstractDefinition
     }
 
     /**
+     * Will return the position of the variadic parameter, which is always the last one
+     *
+     * @return integer|null The position starting with 0, NULL if there is no variadic parameter
+     */
+    public function getVariadicPosition()
+    {
+        $position = 0;
+        foreach ($this->parameterDefinitions as $parameterDefinition) {
+            if ($parameterDefinition->isVariadic()) {
+                return $position;
+            }
+            $position++;
+        }
+
+        return null;
+    }
+
+    /**
      * This method will check if a certain assertion mismatches the scope of this function.
      *
      * @param \AppserverIo\Psr\MetaobjectProtocol\Dbc\Assertions\AssertionInterface $assertion The assertion to check for a possible mismatch

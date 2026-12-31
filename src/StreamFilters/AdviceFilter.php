@@ -396,7 +396,8 @@ class AdviceFilter extends AbstractFilter
         $code .= '    \'' . $functionDefinition->getName() . '\',
             ' .$parametersCode . ',
                 __CLASS__,
-                \'' . $functionDefinition->getVisibility() . '\'
+                \'' . $functionDefinition->getVisibility() . '\',
+                ' . var_export($functionDefinition->getVariadicPosition(), true) . '
             );';
 
         // Insert the code

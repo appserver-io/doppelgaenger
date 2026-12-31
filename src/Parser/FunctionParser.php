@@ -188,7 +188,8 @@ class FunctionParser extends AbstractParser
         $functionDefinition->setPreconditions($annotationParser->getConditions(
             $functionDefinition->getDocBlock(),
             Requires::ANNOTATION,
-            $privateContext
+            $privateContext,
+            $functionDefinition->getParameterDefinitions()
         ));
 
         // get the advices

@@ -70,8 +70,8 @@ class ParameterDefinition
         $stringParts = array();
 
         if ($mode === 'call') {
-            // Get the name
-            $stringParts[] = $this->name;
+            // Get the name, a variadic parameter holds an array that has to be passed as single parameters again
+            $stringParts[] = ($this->isVariadic() ? '...' : '') . $this->name;
 
         } elseif ($mode === 'definition') {
             // Get the type
@@ -91,5 +91,15 @@ class ParameterDefinition
         }
 
         return implode(' ', $stringParts);
+    }
+
+    /**
+     * Does the parameter take any number of values, e. g. int ...$numbers?
+     *
+     * @return boolean
+     */
+    public function isVariadic()
+    {
+        return substr($this->type, -3) === '...';
     }
 }
