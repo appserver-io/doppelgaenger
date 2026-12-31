@@ -20,6 +20,7 @@
 namespace AppserverIo\Doppelgaenger\Tests\Unit;
 
 use AppserverIo\Doppelgaenger\Parser\FunctionParser;
+use AppserverIo\Doppelgaenger\Utils\Tokenizer;
 use JMS\Serializer\Tests\Fixtures\Publisher;
 use AppserverIo\Doppelgaenger\Config;
 
@@ -117,6 +118,47 @@ class FunctionParserTest extends \PHPUnit\Framework\TestCase
         foreach ($list as $key => $listEntry) {
             $this->assertEquals($defaultValues[$key], trim($listEntry->defaultValue));
         }
+    }
+
+    /**
+     * Will provide parameters and the definitions they result in
+     *
+     * @return array
+     */
+    public static function getParameterDefinitionStringProvider()
+    {
+        return array(
+            'none' => array('', array()),
+            'trailing comma' => array("\$a,\n", array(' $a')),
+            'list' => array('array $a = [1, 2], $b = 3', array('array $a = [1, 2]', ' $b = 3')),
+            'nested' => array('$a = array(1, [2, 3], array(4, 5)), int $b', array(' $a = array(1, [2, 3], array(4, 5))', 'int $b')),
+            'object' => array('Foo $a = new Foo(1, b: [2, 3])', array('Foo $a = new Foo(1, b: [2, 3])')),
+            'string' => array('$a = \'x, $y = (\', $b', array(' $a = \'x, $y = (\'', ' $b')),
+            'attribute' => array('#[Foo(1, 2, 3)] int $a = 1, $b', array('#[Foo(1, 2, 3)] int $a = 1', ' $b')),
+            'comments' => array("int \$a = 1, // the \$a, a number\n\$b /* , */ = 2 // last\n", array('int $a = 1', ' $b = 2')),
+            'reference and variadic' => array('array &$a, int ...$b', array('array & $a', 'int ... $b')),
+            'types' => array('null|\Foo\Bar $a = null, (A&B)|null $b = null', array('null|\Foo\Bar $a = null', '(A&B)|null $b = null'))
+        );
+    }
+
+    /**
+     * Will test if the parameters get separated at the right positions
+     *
+     * @param string $parameters The parameters of the function
+     * @param array  $expected   The expected definitions
+     *
+     * @return void
+     *
+     * @dataProvider getParameterDefinitionStringProvider
+     */
+    public function testGetParameterDefinitionListSeparatesParameters($parameters, array $expected)
+    {
+        $definitions = array();
+        foreach ($this->testClass->getParameterDefinitionList(Tokenizer::getAll('<?php function foo(' . $parameters . ') { bar(1, $c); }')) as $definition) {
+            $definitions[] = $definition->getString();
+        }
+
+        $this->assertSame($expected, $definitions);
     }
 
     /**

@@ -50,6 +50,23 @@ class SkeletonFilterTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Tests if default values, attributes and comments with commas do not separate parameters
+     *
+     * @return void
+     */
+    public function testMethodWithCommasInItsParameters()
+    {
+        $this->assertSame(
+            array(array(1, 2, 3), array('a' => array(1, 2), 'b' => 3), array(1, array(2, 3), 4), 'a, $b = (c', 5),
+            $this->testClass->methodWithCommasInItsParameters()
+        );
+        $this->assertSame(
+            array(array(), array(), array(), 'd', 6),
+            $this->testClass->methodWithCommasInItsParameters(array(), array(), array(), 'd', 6)
+        );
+    }
+
+    /**
      * Tests if functions with additional whitespaces in between the function keyword and the name are generated correctly
      * @see https://github.com/appserver-io/appserver/issues/1121
      *
